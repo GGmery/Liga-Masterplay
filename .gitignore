@@ -15,6 +15,9 @@ dist/
 www/
 build/
 
+# Angular cache
+.angular/
+
 # Editor directories and files
 .vscode/
 .idea

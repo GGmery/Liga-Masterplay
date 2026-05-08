@@ -1,0 +1,159 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button auto-hide="false">
+        <ion-icon name="menu"></ion-icon>
+      </ion-menu-button>
+    </ion-buttons>
+    <ion-title>Liga Masterplay</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleTheme()">
+        <ion-icon [name]="isDarkMode ? 'sunny' : 'moon'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Bienvenida -->
+  <div class="dashboard-header">
+    <ion-card>
+      <ion-card-content>
+        <h2>Bienvenido, {{ username }}!</h2>
+        <p>Pronóstica los resultados y acumula puntos</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Buscador -->
+  <div class="search-container ion-padding">
+    <ion-searchbar 
+      [(ngModel)]="searchTerm" 
+      (ionChange)="filterMatches()"
+      placeholder="Buscar equipos o ligas..."
+      [debounce]="300">
+    </ion-searchbar>
+  </div>
+
+  <!-- Categorías/Filtros -->
+  <div class="filter-tabs ion-padding-horizontal">
+    <ion-button 
+      [color]="activeFilter === 'todos' ? 'primary' : 'medium'"
+      (click)="setFilter('todos')"
+      fill="solid"
+      size="small">
+      Todos
+    </ion-button>
+    <ion-button 
+      [color]="activeFilter === 'proximos' ? 'primary' : 'medium'"
+      (click)="setFilter('proximos')"
+      fill="solid"
+      size="small">
+      Próximos
+    </ion-button>
+    <ion-button 
+      [color]="activeFilter === 'enlive' ? 'primary' : 'medium'"
+      (click)="setFilter('enlive')"
+      fill="solid"
+      size="small">
+      En vivo
+    </ion-button>
+    <ion-button 
+      [color]="activeFilter === 'finalizados' ? 'primary' : 'medium'"
+      (click)="setFilter('finalizados')"
+      fill="solid"
+      size="small">
+      Finalizados
+    </ion-button>
+  </div>
+
+  <!-- Partidos -->
+  <div class="matches-container" *ngIf="!loading && filteredMatches.length > 0">
+    <ion-card *ngFor="let match of filteredMatches" class="match-card">
+      <ion-card-header>
+        <ion-row class="match-header">
+          <ion-col size="6">
+            <ion-badge [color]="getStatusBadge(match.status)">
+              {{ getStatusText(match.status) }}
+            </ion-badge>
+          </ion-col>
+          <ion-col size="6" class="ion-text-right">
+            <small class="matchday">
+              {{ match.status === 'finished' ? 'Final' : 'Jornada ' + match.matchday }}
+            </small>
+          </ion-col>
+        </ion-row>
+        <ion-row class="match-time">
+          <ion-col class="ion-text-center">
+            <small>{{ match.startTime | date: 'dd/MM/yyyy HH:mm' }}</small>
+          </ion-col>
+        </ion-row>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- Equipos y puntuación -->
+        <div class="match-content">
+          <ion-row class="teams-row">
+            <!-- Equipo Local -->
+            <ion-col size="5" class="team home-team">
+              <div class="team-badge" *ngIf="match.homeTeam?.badge">
+                <img [src]="match.homeTeam.badge" [alt]="match.homeTeam.name" />
+              </div>
+              <div class="team-name">{{ match.homeTeam?.name }}</div>
+            </ion-col>
+
+            <!-- Marcador -->
+            <ion-col size="2" class="score-col ion-text-center">
+              <div class="score">
+                <span class="score-number">{{ match.homeScore || 0 }}</span>
+                <span class="score-separator">-</span>
+                <span class="score-number">{{ match.awayScore || 0 }}</span>
+              </div>
+            </ion-col>
+
+            <!-- Equipo Visitante -->
+            <ion-col size="5" class="team away-team">
+              <div class="team-badge" *ngIf="match.awayTeam?.badge">
+                <img [src]="match.awayTeam.badge" [alt]="match.awayTeam.name" />
+              </div>
+              <div class="team-name">{{ match.awayTeam?.name }}</div>
+            </ion-col>
+          </ion-row>
+
+          <!-- Último gol -->
+          <div class="last-goal" *ngIf="match.status === 'finished' && match.events && match.events.length > 0">
+            <small>⚽ Último gol: {{ getLastGoal(match) }}</small>
+          </div>
+
+          <!-- Botón Ver Detalles -->
+          <ion-row class="ion-margin-top">
+            <ion-col>
+              <ion-button 
+                expand="block" 
+                size="small" 
+                color="primary"
+                (click)="goToMatch(match.id)">
+                Ver detalles
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Sin resultados -->
+  <div class="no-matches ion-text-center ion-padding" *ngIf="!loading && filteredMatches.length === 0">
+    <ion-icon name="search" size="large" color="medium"></ion-icon>
+    <p>No se encontraron partidos</p>
+  </div>
+
+  <!-- Cargando -->
+  <div class="loading-container ion-text-center ion-padding" *ngIf="loading">
+    <ion-spinner></ion-spinner>
+  </div>
+</ion-content>

@@ -1,0 +1,75 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>La Liga</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-segment [value]="selectedTab" (ionChange)="onTabChange($event.detail.value)">
+    <ion-segment-button value="standings">
+      <ion-label>Clasificación</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="teams">
+      <ion-label>Equipos</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Standings Tab -->
+  <div *ngIf="selectedTab === 'standings' && !loading">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Tabla de Clasificación</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-list-header>
+            <ion-row class="standings-header">
+              <ion-col size="1">#</ion-col>
+              <ion-col size="4">Equipo</ion-col>
+              <ion-col size="1">PJ</ion-col>
+              <ion-col size="1">G</ion-col>
+              <ion-col size="1">E</ion-col>
+              <ion-col size="1">P</ion-col>
+              <ion-col size="1">Pts</ion-col>
+            </ion-row>
+          </ion-list-header>
+
+          <ion-item *ngFor="let standing of standings" (click)="goToTeam(standing.team.name)">
+            <ion-row class="standings-row">
+              <ion-col size="1" class="position">{{ standing.position }}</ion-col>
+              <ion-col size="4" class="team-name">
+                <img [src]="standing.team.badge" [alt]="standing.team.name" />
+                <span>{{ standing.team.name }}</span>
+              </ion-col>
+              <ion-col size="1">{{ standing.played }}</ion-col>
+              <ion-col size="1">{{ standing.won }}</ion-col>
+              <ion-col size="1">{{ standing.drawn }}</ion-col>
+              <ion-col size="1">{{ standing.lost }}</ion-col>
+              <ion-col size="1" class="points"><strong>{{ standing.points }}</strong></ion-col>
+            </ion-row>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Teams Tab -->
+  <div *ngIf="selectedTab === 'teams' && !loading" class="teams-container">
+    <ion-card *ngFor="let team of teams" (click)="goToTeam(team.name)">
+      <ion-card-content class="team-card-content">
+        <img [src]="team.badge" [alt]="team.name" class="team-badge" />
+        <h3>{{ team.name }}</h3>
+        <p>{{ team.code }}</p>
+        <small>Fuerza: {{ team.strength }}</small>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Cargando datos de la liga...</p>
+  </div>
+</ion-content>

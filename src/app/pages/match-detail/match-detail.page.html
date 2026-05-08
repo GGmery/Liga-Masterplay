@@ -1,0 +1,140 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalles del Partido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="!loading && match" class="match-detail-wrapper" [class.chat-open]="showChat">
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      
+      <!-- Match Header with Score -->
+      <div class="match-header">
+        <!-- Home Team -->
+        <div class="team-section home">
+          <img *ngIf="match.homeTeam?.badge" [src]="match.homeTeam.badge" [alt]="match.homeTeam.name" class="team-logo" />
+          <h3>{{ match.homeTeam?.name }}</h3>
+          <p class="team-label">Local</p>
+        </div>
+
+        <!-- Score -->
+        <div class="score-section">
+          <div class="score-display">
+            <span class="score">{{ match.homeScore || 0 }}</span>
+            <span class="separator">-</span>
+            <span class="score">{{ match.awayScore || 0 }}</span>
+          </div>
+        </div>
+
+        <!-- Away Team -->
+        <div class="team-section away">
+          <img *ngIf="match.awayTeam?.badge" [src]="match.awayTeam.badge" [alt]="match.awayTeam.name" class="team-logo" />
+          <h3>{{ match.awayTeam?.name }}</h3>
+          <p class="team-label">Away</p>
+        </div>
+      </div>
+
+      <!-- Eventos Destacados -->
+      <div class="events-section" *ngIf="match.events && match.events.length > 0">
+        <h4>Eventos Destacados</h4>
+        <div class="events-list">
+          <div *ngFor="let event of getGoalEvents() | slice:0:3" class="event-item">
+            <div class="event-icon">
+              <ion-icon name="person" *ngIf="event.type === 'goal'"></ion-icon>
+            </div>
+            <div class="event-info">
+              <strong>{{ event.player?.name || event.player }}</strong>
+              <span class="time">{{ event.minute }}'</span>
+            </div>
+            <div class="event-team">
+              <ion-icon name="sports-soccer"></ion-icon>
+              <span>{{ event.team?.name }} - ¡GOL!</span>
+              <span class="score-at-event">{{ getScoreAtEvent(event) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clasificación en Vivo -->
+      <div class="standings-section">
+        <h4>Clasificación en Vivo</h4>
+        <p class="standings-subtitle">Posición de los contendientes</p>
+        <p class="league-title">La Liga</p>
+        <div class="standings-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Equipo</th>
+                <th>PJ</th>
+                <th>G</th>
+                <th>E</th>
+                <th>P</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let team of standings" [class.highlighted]="isTeamInMatch(team)">
+                <td>{{ team.position }}</td>
+                <td>{{ team.name }}</td>
+                <td>{{ team.played }}</td>
+                <td>{{ team.wins }}</td>
+                <td>{{ team.draws }}</td>
+                <td>{{ team.losses }}</td>
+                <td><strong>{{ team.points }}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Chat Sidebar -->
+    <div class="chat-sidebar" [class.open]="showChat">
+      <div class="chat-header">
+        <h5>Chat en Vivo</h5>
+        <ion-button fill="clear" size="small" (click)="toggleChat()">
+          <ion-icon [name]="showChat ? 'close' : 'chevron-back'"></ion-icon>
+        </ion-button>
+      </div>
+      <div class="chat-messages">
+        <div *ngFor="let message of chatMessages" class="message">
+          <strong>{{ message.username }}</strong>
+          <p>{{ message.message }}</p>
+          <small>{{ message.timestamp | date: 'HH:mm' }}</small>
+        </div>
+      </div>
+      <div class="chat-input">
+        <ion-input 
+          placeholder="Mensaje..." 
+          [value]="newMessageText"
+          (ionChange)="newMessageText = $event.detail.value"
+        ></ion-input>
+        <ion-button 
+          fill="clear" 
+          size="small"
+          (click)="sendMessage()"
+          [disabled]="!newMessageText.trim()"
+        >
+          <ion-icon name="send"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Chat Toggle Button (Minimized) -->
+    <button *ngIf="!showChat" class="chat-toggle-btn" (click)="toggleChat()">
+      <ion-icon name="chatbubble"></ion-icon>
+    </button>
+
+  </div>
+
+  <div *ngIf="loading" class="loading-container ion-text-center ion-padding">
+    <ion-spinner></ion-spinner>
+  </div>
+</ion-content>

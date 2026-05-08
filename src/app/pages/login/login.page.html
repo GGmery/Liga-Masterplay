@@ -1,0 +1,77 @@
+<ion-content [fullscreen]="false">
+  <div class="login-wrapper">
+    <!-- Left Side: Form -->
+    <div class="login-form-side">
+      <div class="login-form-container">
+        <div class="page-title">⚽ Liga MaestroPlay</div>
+        <h1>Bienvenido</h1>
+        <p class="subtitle">Inicia sesión para continuar</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <ion-item lines="none" class="input-item">
+            <ion-label position="floating">Usuario</ion-label>
+            <ion-input 
+              formControlName="username" 
+              type="text" 
+              placeholder="tu_usuario"
+            ></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+            <p class="error-text">Usuario requerido</p>
+          </ion-text>
+
+          <ion-item lines="none" class="ion-margin-top input-item">
+            <ion-label position="floating">Contraseña</ion-label>
+            <ion-input 
+              formControlName="password" 
+              type="password" 
+              placeholder="Contraseña"
+            ></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <p class="error-text">Contraseña requerida (mín. 6 caracteres)</p>
+          </ion-text>
+
+          <ion-button 
+            expand="block" 
+            type="submit" 
+            [disabled]="loginForm.invalid"
+            class="ion-margin-top login-button"
+          >
+            Iniciar Sesión
+          </ion-button>
+        </form>
+
+        <div class="signup-link ion-margin-top ion-text-center">
+          <p>¿No tienes cuenta? <a (click)="goToRegister()">Regístrate aquí</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Carousel -->
+    <div class="carousel-side">
+      <div class="carousel-container">
+        <img class="carousel-slide active" 
+          [ngClass]="{'active': currentSlide === 0}"
+          src="assets/futbol1.jpg"
+          alt="Fútbol 1">
+        <img class="carousel-slide" 
+          [ngClass]="{'active': currentSlide === 1}"
+          src="assets/futbol2.jpg"
+          alt="Fútbol 2">
+        <img class="carousel-slide" 
+          [ngClass]="{'active': currentSlide === 2}"
+          src="assets/futbol3.jpg"
+          alt="Fútbol 3">
+        
+        <div class="carousel-indicators">
+          <span *ngFor="let i of [0,1,2]" 
+            class="indicator" 
+            [ngClass]="{'active': currentSlide === i}"
+            (click)="goToSlide(i)">
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

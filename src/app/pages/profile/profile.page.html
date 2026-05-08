@@ -1,0 +1,94 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="user" class="profile-container">
+    <!-- Avatar Section -->
+    <ion-card class="avatar-card">
+      <ion-card-content class="avatar-content">
+        <img [src]="avatarUrl" alt="Avatar" class="avatar-image" />
+        <h2>{{ user.username }}</h2>
+        <p>{{ user.email }}</p>
+        
+        <!-- Botones según estado -->
+        <div *ngIf="!hasUnsavedChanges" class="avatar-buttons">
+          <ion-button size="small" (click)="refreshAvatar()" fill="outline">
+            <ion-icon slot="start" name="refresh"></ion-icon>
+            Cambiar Avatar
+          </ion-button>
+        </div>
+        
+        <div *ngIf="hasUnsavedChanges" class="avatar-buttons unsaved">
+          <ion-button size="small" (click)="saveAvatar()" color="success" fill="solid">
+            <ion-icon slot="start" name="checkmark"></ion-icon>
+            Guardar Avatar
+          </ion-button>
+          <ion-button size="small" (click)="cancelAvatarChange()" color="medium" fill="outline">
+            <ion-icon slot="start" name="close"></ion-icon>
+            Cancelar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- User Stats -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Mis Estadísticas</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-row>
+          <ion-col>
+            <div class="stat-box">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Puntos Totales</div>
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="stat-box">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Apuestas Acertadas</div>
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="stat-box">
+              <div class="stat-value">0%</div>
+              <div class="stat-label">Acierto</div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Account Section -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Cuenta</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-label>
+              <p>Usuario desde</p>
+              <h3>{{ user.createdAt | date: 'dd/MM/yyyy' }}</h3>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Actions -->
+    <div class="actions-container">
+      <ion-button expand="block" color="danger" (click)="logout()">
+        <ion-icon slot="start" name="log-out"></ion-icon>
+        Cerrar Sesión
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

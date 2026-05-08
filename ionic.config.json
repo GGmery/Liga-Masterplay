@@ -1,0 +1,12 @@
+{
+  "name": "Bets Soccer PWA",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular",
+  "pro_id": null,
+  "package": {
+    "name": "com.betssoccer.app",
+    "version": "1.0.0"
+  }
+}

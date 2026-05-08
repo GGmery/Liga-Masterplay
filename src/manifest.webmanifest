@@ -1,0 +1,18 @@
+{
+  "name": "Bets Soccer PWA",
+  "short_name": "Bets Soccer",
+  "description": "Soccer betting predictions PWA - Follow matches, make predictions and compete with friends",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3880ff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

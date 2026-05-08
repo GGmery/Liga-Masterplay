@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ranking Global</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="!loading" class="ranking-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Top Tipsters</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let entry of leaderboard" [lines]="'full'">
+            <ion-row class="ranking-row">
+              <ion-col size="1" class="position-col">
+                <div class="position-badge" [class.top-3]="entry.rank <= 3">
+                  <span *ngIf="entry.rank <= 3">
+                    <ion-icon [name]="getMedalIcon(entry.rank)" [color]="getMedalColor(entry.rank)"></ion-icon>
+                  </span>
+                  <span *ngIf="entry.rank > 3">{{ entry.rank }}</span>
+                </div>
+              </ion-col>
+              <ion-col size="7" class="user-info">
+                <strong>{{ entry.user.username }}</strong>
+                <small>{{ entry.betsCorrect }} aciertos / {{ entry.totalBets }} apuestas</small>
+              </ion-col>
+              <ion-col size="4" class="points ion-text-right">
+                <div class="points-badge">{{ entry.points }} pts</div>
+              </ion-col>
+            </ion-row>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Cargando ranking...</p>
+  </div>
+</ion-content>

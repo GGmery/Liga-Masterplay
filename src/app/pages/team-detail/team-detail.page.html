@@ -1,0 +1,70 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/league"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ team?.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="!loading && team" class="team-detail-container">
+    <!-- Team Header -->
+    <ion-card class="team-header">
+      <ion-card-content class="team-header-content">
+        <img [src]="team.badge" [alt]="team.name" class="team-badge" />
+        <h2>{{ team.name }}</h2>
+        <p class="team-code">{{ team.code }}</p>
+        <ion-row>
+          <ion-col>
+            <div class="stat">
+              <strong>Fuerza</strong>
+              <p>{{ team.strength }}</p>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Top Scorers -->
+    <ion-card *ngIf="players.length > 0">
+      <ion-card-header>
+        <ion-card-title>Máximos Goleadores</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let player of getTopScorers()" [lines]="'full'">
+            <ion-label>
+              <h3>{{ player.name }}</h3>
+              <p>Dorsal: {{ player.number }} - {{ player.position }}</p>
+            </ion-label>
+            <ion-badge slot="end" color="primary">{{ player.goals }} goles</ion-badge>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- All Players -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Plantilla Completa ({{ players.length }})</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let player of players" [lines]="'full'">
+            <ion-label>
+              <h3>{{ player.number }}. {{ player.name }}</h3>
+              <p>{{ player.position }}</p>
+            </ion-label>
+            <ion-badge slot="end">{{ player.goals }}</ion-badge>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Cargando equipo...</p>
+  </div>
+</ion-content>

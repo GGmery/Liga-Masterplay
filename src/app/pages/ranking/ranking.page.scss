@@ -1,0 +1,102 @@
+.ranking-container {
+  padding: 1.5rem;
+}
+
+.ranking-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  gap: 1rem;
+
+  &:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateX(4px);
+  }
+
+  .position-col {
+    flex-shrink: 0;
+  }
+
+  .position-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--bg-primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: 2px solid var(--border-color);
+    color: var(--primary-blue);
+
+    &.top-3 {
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-blue) 100%);
+      color: white;
+      border: none;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+
+      &.first {
+        font-size: 1.2rem;
+      }
+    }
+
+    span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+
+    strong {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    small {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+  }
+
+  .points {
+    flex-shrink: 0;
+    text-align: right;
+
+    .points-badge {
+      background: linear-gradient(135deg, var(--primary-green-light) 0%, var(--primary-blue-light) 100%);
+      color: var(--text-primary);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-color);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  gap: 1rem;
+  min-height: 300px;
+}

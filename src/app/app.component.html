@@ -1,0 +1,64 @@
+<ion-app>
+  <ion-menu side="start" menuId="mainMenu" contentId="main-content" class="professional-menu">
+    <ion-header>
+      <ion-toolbar class="menu-header">
+        <ion-title>
+          <div class="menu-logo">
+            <ion-icon name="football"></ion-icon>
+            <span>Liga Masterplay</span>
+          </div>
+        </ion-title>
+      </ion-toolbar>
+    </ion-header>
+    
+    <ion-content class="menu-content">
+      <ion-list class="menu-list">
+        <div class="menu-section">
+          <div class="section-title">NAVEGACIÓN</div>
+          <ion-menu-toggle auto-hide="false">
+            <ion-item button routerLink="/dashboard" routerLinkActive="active" class="menu-item">
+              <ion-icon slot="start" name="grid"></ion-icon>
+              <ion-label>Panel</ion-label>
+            </ion-item>
+            <ion-item button routerLink="/league" routerLinkActive="active" class="menu-item">
+              <ion-icon slot="start" name="football"></ion-icon>
+              <ion-label>Liga</ion-label>
+            </ion-item>
+            <ion-item button routerLink="/ranking" routerLinkActive="active" class="menu-item">
+              <ion-icon slot="start" name="podium"></ion-icon>
+              <ion-label>Ranking</ion-label>
+            </ion-item>
+            <ion-item button routerLink="/profile" routerLinkActive="active" class="menu-item">
+              <ion-icon slot="start" name="person"></ion-icon>
+              <ion-label>Mi Perfil</ion-label>
+            </ion-item>
+            <ion-item button routerLink="/my-bets" routerLinkActive="active" class="menu-item">
+              <ion-icon slot="start" name="time"></ion-icon>
+              <ion-label>Historial</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </div>
+      </ion-list>
+    </ion-content>
+
+    <ion-footer class="menu-footer">
+      <ion-list class="footer-list">
+        <div class="user-section">
+          <ion-item class="user-item">
+            <ion-icon slot="start" name="person-circle"></ion-icon>
+            <div class="user-info">
+              <ion-label>Usuario</ion-label>
+              <p>GGmery</p>
+            </div>
+          </ion-item>
+          <ion-item button class="logout-item" (click)="logout()">
+            <ion-icon slot="start" name="exit"></ion-icon>
+            <ion-label>Cerrar Sesión</ion-label>
+          </ion-item>
+        </div>
+      </ion-list>
+    </ion-footer>
+  </ion-menu>
+  
+  <router-outlet id="main-content"></router-outlet>
+</ion-app>

@@ -1,0 +1,197 @@
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+ion-app {
+  --ion-safe-area-top: var(--ion-statusbar-padding);
+}
+
+/* Professional Menu Styling */
+::ng-deep ion-menu.professional-menu {
+  --width: 280px;
+  --background: var(--bg-primary);
+  
+  ion-header {
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .menu-header {
+    --background: var(--bg-primary);
+    --color: var(--text-primary);
+    padding: 1.5rem 1.25rem;
+    
+    .menu-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary-blue);
+      
+      ion-icon {
+        font-size: 1.75rem;
+        color: var(--primary-green);
+      }
+    }
+  }
+  
+  .menu-content {
+    --background: var(--bg-primary);
+    padding-top: 1rem;
+  }
+  
+  .menu-list {
+    padding: 0;
+  }
+  
+  .menu-section {
+    padding: 0 0.5rem 1.5rem 0;
+    
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0 1.25rem 0.75rem;
+      color: var(--text-tertiary);
+    }
+  }
+  
+  .menu-item {
+    --color: var(--text-primary);
+    --background: transparent;
+    --padding-start: 1.25rem;
+    --padding-end: 1.25rem;
+    --padding-top: 0.75rem;
+    --padding-bottom: 0.75rem;
+    margin: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    
+    ion-icon {
+      margin-right: 0.75rem;
+      font-size: 1.25rem;
+      color: var(--primary-blue);
+    }
+    
+    ion-label {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    &:hover {
+      background-color: var(--primary-blue-light);
+      --background: var(--primary-blue-light);
+    }
+    
+    &.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+      --background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+      border-left: 3px solid var(--primary-green);
+      --padding-start: calc(1.25rem - 3px);
+      
+      ion-icon {
+        color: var(--primary-green);
+      }
+      
+      ion-label {
+        font-weight: 700;
+        color: var(--primary-green);
+      }
+    }
+  }
+  
+  ion-footer {
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .menu-footer {
+    --background: var(--bg-secondary);
+    padding: 0;
+  }
+  
+  .footer-list {
+    padding: 1rem 0.5rem 1rem;
+  }
+  
+  .user-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .user-item {
+    --color: var(--text-primary);
+    --background: transparent;
+    --padding-start: 1.25rem;
+    --padding-end: 1.25rem;
+    border-radius: 0.5rem;
+    
+    ion-icon {
+      font-size: 1.75rem;
+      color: var(--primary-blue);
+      margin-right: 1rem;
+    }
+    
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      
+      ion-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-tertiary);
+      }
+      
+      p {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--text-primary);
+      }
+    }
+  }
+  
+  .logout-item {
+    --color: var(--text-primary);
+    --background: transparent;
+    --padding-start: 1.25rem;
+    --padding-end: 1.25rem;
+    margin-top: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    
+    ion-icon {
+      font-size: 1.25rem;
+      color: #ef4444;
+      margin-right: 0.75rem;
+    }
+    
+    ion-label {
+      font-weight: 600;
+      color: #ef4444;
+    }
+    
+    &:hover {
+      background-color: rgba(239, 68, 68, 0.1);
+      --background: rgba(239, 68, 68, 0.1);
+    }
+  }
+}
+
+/* Smooth transitions */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent image drag */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

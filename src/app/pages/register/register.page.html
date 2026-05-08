@@ -1,0 +1,101 @@
+<ion-content [fullscreen]="false">
+  <div class="register-wrapper">
+    <!-- Left Side: Carousel -->
+    <div class="carousel-side">
+      <div class="carousel-container">
+        <img class="carousel-slide active" 
+          [ngClass]="{'active': currentSlide === 0}"
+          src="assets/futbol1.jpg"
+          alt="Fútbol 1">
+        <img class="carousel-slide" 
+          [ngClass]="{'active': currentSlide === 1}"
+          src="assets/futbol2.jpg"
+          alt="Fútbol 2">
+        <img class="carousel-slide" 
+          [ngClass]="{'active': currentSlide === 2}"
+          src="assets/futbol3.jpg"
+          alt="Fútbol 3">
+        
+        <div class="carousel-indicators">
+          <span *ngFor="let i of [0,1,2]" 
+            class="indicator" 
+            [ngClass]="{'active': currentSlide === i}"
+            (click)="goToSlide(i)">
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Form -->
+    <div class="register-form-side">
+      <div class="register-form-container">
+        <div class="page-title">⚽ Liga MaestroPlay</div>
+        <h1>Registrarse</h1>
+        <p class="subtitle">Crea tu cuenta para comenzar</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+          <ion-item lines="none" class="input-item">
+            <ion-label position="floating">Nombre de Usuario</ion-label>
+            <ion-input 
+              formControlName="username" 
+              type="text" 
+              placeholder="tu_usuario"
+            ></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+            <p class="error-text">Mínimo 3 caracteres</p>
+          </ion-text>
+
+          <ion-item lines="none" class="ion-margin-top input-item">
+            <ion-label position="floating">Correo Electrónico</ion-label>
+            <ion-input 
+              formControlName="email" 
+              type="email" 
+              placeholder="tu@email.com"
+            ></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <p class="error-text">Correo inválido</p>
+          </ion-text>
+
+          <ion-item lines="none" class="ion-margin-top input-item">
+            <ion-label position="floating">Contraseña</ion-label>
+            <ion-input 
+              formControlName="password" 
+              type="password" 
+              placeholder="Contraseña"
+            ></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <p class="error-text">Mínimo 6 caracteres</p>
+          </ion-text>
+
+          <ion-item lines="none" class="ion-margin-top input-item">
+            <ion-label position="floating">Confirmar Contraseña</ion-label>
+            <ion-input 
+              formControlName="confirmPassword" 
+              type="password" 
+              placeholder="Confirmar contraseña"
+            ></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.hasError('passwordMismatch')">
+            <p class="error-text">Las contraseñas no coinciden</p>
+          </ion-text>
+
+          <ion-button 
+            expand="block" 
+            type="submit" 
+            [disabled]="registerForm.invalid"
+            class="ion-margin-top register-button"
+          >
+            Crear Cuenta
+          </ion-button>
+        </form>
+
+        <div class="login-link ion-margin-top ion-text-center">
+          <p>¿Ya tienes cuenta? <a (click)="goToLogin()">Inicia sesión aquí</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

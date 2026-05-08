@@ -1,0 +1,241 @@
+.login-wrapper {
+  display: flex;
+  height: 100%;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.login-form-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--primary-green-light) 0%, var(--primary-blue-light) 100%);
+  
+  @media (max-width: 768px) {
+    padding: 1rem;
+    background: var(--bg-secondary);
+  }
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-primary);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow-lg);
+  
+  @media (max-width: 768px) {
+    background: transparent;
+    box-shadow: none;
+    padding: 1.5rem;
+  }
+  
+  .page-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+  }
+  
+  .subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+  
+  form {
+    margin-bottom: 2rem;
+  }
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 1.25rem;
+  --border-radius: 10px;
+  --background: var(--bg-secondary);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  
+  ion-label {
+    font-weight: 600;
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+  }
+  
+  ion-input {
+    --padding-start: 0;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  
+  &:has(ion-input:focus),
+  &:has(ion-input:not(:placeholder-shown)) {
+    --background: var(--primary-blue-light);
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    
+    ion-label {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+  }
+}
+
+.input-item {
+  --background: var(--bg-secondary) !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border-color) !important;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  
+  ion-input {
+    --background: transparent;
+    --padding-start: 0.5rem;
+    color: var(--text-primary);
+  }
+  
+  &:has(ion-input:focus),
+  &:has(ion-input:not(:placeholder-shown)) {
+    --background: var(--primary-blue-light) !important;
+    border-color: var(--primary-blue) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    
+    ion-label {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+  }
+}
+
+.error-text {
+  font-size: 0.85rem;
+  margin-top: 0.5rem !important;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.login-button {
+  --background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-blue) 100%);
+  --box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+  --color: #ffffff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  height: 50px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: 100%;
+  
+  &:hover:not([disabled]) {
+    --box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  &:active:not([disabled]) {
+    transform: translateY(0);
+  }
+}
+
+.signup-link {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  text-align: center;
+  
+  p {
+    margin: 0;
+  }
+  
+  a {
+    color: var(--primary-blue);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: var(--primary-green);
+      text-decoration: underline;
+    }
+  }
+}
+
+.carousel-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1a1a1a;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.carousel-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  object-fit: cover;
+  object-position: center;
+  
+  &.active {
+    display: block;
+    opacity: 1;
+  }
+}
+
+.carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.8);
+  }
+  
+  &.active {
+    background: white;
+    width: 30px;
+    border-radius: 5px;
+  }
+}

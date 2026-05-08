@@ -1,0 +1,98 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mis Apuestas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="!loading" class="my-bets-container">
+    <!-- Stats -->
+    <ion-row class="stats-row">
+      <ion-col>
+        <ion-card class="stat-card">
+          <ion-card-content>
+            <div class="stat-value">{{ getTotalPoints() }}</div>
+            <div class="stat-label">Puntos</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+        <ion-card class="stat-card success">
+          <ion-card-content>
+            <div class="stat-value">{{ getWonBetsCount() }}</div>
+            <div class="stat-label">Ganadas</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+        <ion-card class="stat-card danger">
+          <ion-card-content>
+            <div class="stat-value">{{ getLostBetsCount() }}</div>
+            <div class="stat-label">Perdidas</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <!-- Filter -->
+    <ion-segment [value]="selectedFilter" (ionChange)="selectedFilter = $event.detail.value">
+      <ion-segment-button value="all">
+        Todas ({{ bets.length }})
+      </ion-segment-button>
+      <ion-segment-button value="pending">
+        Pendientes
+      </ion-segment-button>
+      <ion-segment-button value="won">
+        Ganadas
+      </ion-segment-button>
+      <ion-segment-button value="lost">
+        Perdidas
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Bets List -->
+    <ion-card *ngFor="let bet of getFilteredBets()" class="bet-card">
+      <ion-card-content>
+        <ion-row class="bet-header">
+          <ion-col size="8">
+            <h3>Match #{{ bet.id }}</h3>
+            <p class="match-id">Jornada - {{ bet.createdAt | date: 'dd/MM/yyyy' }}</p>
+          </ion-col>
+          <ion-col size="4" class="ion-text-right">
+            <ion-badge [color]="getStatusBadgeColor(bet.status)">
+              {{ getStatusText(bet.status) }}
+            </ion-badge>
+          </ion-col>
+        </ion-row>
+
+        <ion-row class="bet-content ion-margin-top">
+          <ion-col class="ion-text-center">
+            <div class="prediction">
+              <strong>Tu pronóstico</strong>
+              <h4>{{ bet.predictedHomeScore }} - {{ bet.predictedAwayScore }}</h4>
+            </div>
+          </ion-col>
+          <ion-col class="ion-text-center" *ngIf="bet.status !== 'pending'">
+            <div class="points-earned">
+              <strong>Puntos</strong>
+              <h4 [class.positive]="bet.points > 0">+{{ bet.points }}</h4>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="getFilteredBets().length === 0" class="empty-state">
+      <ion-icon name="document-outline"></ion-icon>
+      <p>No hay apuestas {{ selectedFilter !== 'all' ? 'en esta categoría' : '' }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Cargando apuestas...</p>
+  </div>
+</ion-content>

@@ -1,0 +1,184 @@
+.my-bets-container {
+  padding: 1.5rem;
+}
+
+.stats-row {
+  margin-bottom: 2rem;
+  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+  .stat-card {
+    margin: 0;
+    text-align: center;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    box-shadow: var(--card-shadow);
+
+    ion-card-content {
+      padding: 1.5rem 1rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    &:hover {
+      box-shadow: var(--card-shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    &.success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+      border-color: var(--primary-green);
+
+      .stat-value {
+        color: var(--primary-green);
+      }
+    }
+
+    &.danger {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+      border-color: #ef4444;
+
+      .stat-value {
+        color: #ef4444;
+      }
+    }
+  }
+}
+
+ion-segment {
+  margin-bottom: 1.5rem;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+}
+
+.bet-card {
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateX(4px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .bet-header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.25rem;
+    background: var(--bg-primary);
+
+    h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .match-id {
+      margin: 0.5rem 0 0 0;
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+  }
+
+  .bet-content {
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+
+    .prediction,
+    .points-earned {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      strong {
+        font-size: 0.8rem;
+        color: var(--text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+      }
+
+      h4 {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 700;
+
+        &.positive {
+          color: var(--primary-green);
+        }
+
+        &.negative {
+          color: #ef4444;
+        }
+      }
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+
+  ion-icon {
+    font-size: 4rem;
+    color: var(--primary-blue);
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  gap: 1rem;
+  min-height: 300px;
+}
+
+@media (max-width: 576px) {
+  .stats-row {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .bet-card .bet-content {
+    grid-template-columns: 1fr;
+  }
+}
